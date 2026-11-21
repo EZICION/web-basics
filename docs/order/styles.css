@@ -285,8 +285,6 @@ textarea {
     gap: 20px;
     align-items: center;
     justify-content: center;
-    border: 1px solid black;
-    border-radius: 5px;
 } 
 
 .combo_dish {
@@ -347,4 +345,49 @@ textarea {
 .notification_btn:hover {
     background: tomato;
     color: white;
+}
+
+.order_panel {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    background: white;
+    border-top: 1px solid #ddd;
+    font-family: 'Google Sans';
+    font-size: larger;
+    z-index: 100;
+}
+
+.order_panel p {
+    margin: 0;
+}
+
+#goOrder {
+    padding: 10px 30px;
+    border: 1px solid black;
+    border-radius: 10px;
+    color: black;
+    text-decoration: none;
+}
+
+#goOrder.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+#emptyOrder {
+    margin-left: 30px;
+    margin-bottom: 30px;
+    font-family: 'Google Sans';
+    font-size: larger;
+}
+
+#emptyOrder a {
+    color: tomato;
 }

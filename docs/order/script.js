@@ -7,8 +7,6 @@ const templateContent = template.content;
 
 let DISHES = [];
 
-let costSoup = 0, costMain = 0, costStarter = 0, costDrink = 0, costDessert = 0;
-
 function renderDishes() {
     DISHES.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -18,98 +16,54 @@ function renderDishes() {
         const FoodCard = templateContent.cloneNode(true);
         const card = FoodCard.firstElementChild;
         card.dataset.dish = keyword;
+        card.dataset.kind = kind;
 
         FoodCard.querySelector('.food_img').src = image;
         FoodCard.querySelector('.cost').textContent = price + '₽';
         FoodCard.querySelector('.long_t').textContent = name;
         FoodCard.querySelector('.weight').textContent = count;
-        FoodCard.firstElementChild.dataset.dish = keyword;
-        FoodCard.firstElementChild.dataset.kind = kind;
+
         const btn = FoodCard.querySelector('.append');
-
         btn.addEventListener('click', function () {
-            const keywordOfCard = btn.closest('[data-dish]').dataset.dish;
-            const dish = DISHES.find(function (d) {
-            return d.keyword === keywordOfCard;
-            });
+            const order = loadOrder();
+            order[category] = keyword;
+            saveOrder(order);
+            refreshSelection();
+        });
 
-            const section = document.querySelector('[data-dish="' + category + '"]');
-            section.querySelectorAll('.selected').forEach(function (el) {
-                el.classList.remove('selected');
-                el.querySelector('.append').textContent = 'Добавить';
-            });
-            btn.closest('[data-dish]').classList.add('selected');
-            btn.textContent = "Добавлено"
-
-            switch (dish.category) {
-                case 'soup':
-                    document.querySelector('#soup').textContent = dish.name + ' ' + dish.price + '₽';
-                    document.querySelector('#soup_input').value = dish.keyword;
-                    costSoup = dish.price;
-                    break;
-
-                case 'main_food':
-                    document.querySelector('#mainDish').textContent = dish.name + ' ' + dish.price + '₽';
-                    document.querySelector('#main_input').value = dish.keyword;
-                    costMain = dish.price;
-                    break;
-
-                case 'starter':
-                    document.querySelector('#starter').textContent = dish.name + ' ' + dish.price + '₽';
-                    document.querySelector('#starter_input').value = dish.keyword;
-                    costStarter = dish.price;
-                    break;
-
-                case 'drink':
-                    document.querySelector('#drink').textContent = dish.name + ' ' + dish.price + '₽';
-                    document.querySelector('#drink_input').value = dish.keyword;
-                    costDrink = dish.price;
-                    break;
-
-                case 'dessert':
-                    document.querySelector('#dessert').textContent = dish.name + ' ' + dish.price + '₽';
-                    document.querySelector('#dessert_input').value = dish.keyword;
-                    costDessert = dish.price;
-                    break;
-
-                default:
-                    break;
-        }
-        const total = costSoup + costMain + costStarter + costDrink + costDessert;
-        document.querySelector('#cost').textContent = total + '₽';
-        document.querySelector('#total_input').value = total;
-        document.querySelector('#costBlock').style.display = 'block';
-        document.querySelector('#emptyMsg').style.display = 'none';
-        document.querySelector('#orderBlock').style.display = 'block';
-
-        })
-
-        
-        switch (category) {
-            case 'soup':
-                document.querySelector('[data-dish="soup"]').appendChild(FoodCard);
-                break;
-            
-            case 'main_food':
-                document.querySelector('[data-dish="main_food"]').appendChild(FoodCard);
-                break;
-
-            case 'starter':
-                document.querySelector('[data-dish="starter"]').appendChild(FoodCard);
-                break;
-
-            case 'drink':
-                document.querySelector('[data-dish="drink"]').appendChild(FoodCard);
-                break;
-
-            case 'dessert':
-                document.querySelector('[data-dish="dessert"]').appendChild(FoodCard);
-                break;
-
-            default:
-                break;
+        const section = document.querySelector('.card_out[data-dish="' + category + '"]');
+        if (section) {
+            section.appendChild(FoodCard);
         }
     }
+}
+
+function refreshSelection() {
+    const order = loadOrder();
+    const chosenKeywords = Object.values(order);
+
+    document.querySelectorAll('.card_out .card_in').forEach(function (card) {
+        const isChosen = chosenKeywords.includes(card.dataset.dish);
+        card.classList.toggle('selected', isChosen);
+        card.querySelector('.append').textContent = isChosen ? 'Добавлено' : 'Добавить';
+    });
+
+    let total = 0;
+    chosenKeywords.forEach(function (keyword) {
+        const dish = DISHES.find(d => d.keyword === keyword);
+        if (dish) {
+            total += dish.price;
+        }
+    });
+
+    const panel = document.querySelector('#orderPanel');
+    panel.style.display = chosenKeywords.length > 0 ? '' : 'none';
+    document.querySelector('#panelTotal').textContent = total + '₽';
+
+    const link = document.querySelector('#goOrder');
+    const isValid = getComboMessage(order) === '';
+    link.classList.toggle('disabled', !isValid);
+    link.setAttribute('aria-disabled', String(!isValid));
 }
 
 async function loadDishes() {
@@ -120,6 +74,7 @@ async function loadDishes() {
         }
         DISHES = await response.json();
         renderDishes();
+        refreshSelection();
     } catch (error) {
         console.error(error);
         showNotification('Не удалось загрузить блюда');
@@ -127,6 +82,12 @@ async function loadDishes() {
 }
 
 loadDishes();
+
+document.querySelector('#goOrder').addEventListener('click', function (event) {
+    if (this.classList.contains('disabled')) {
+        event.preventDefault();
+    }
+});
 
 const filterBlocks = document.querySelectorAll('.filter');
 
