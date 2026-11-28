@@ -14,7 +14,7 @@
     <header class="block">
         <h1>Food Construct</h1>
         <nav class="block"><a href="../index.html" id="first_url">О нас</a>
-            <a href="index.html" >Собрать ланч</a> <a href="order.html" class="active">Оформить заказ</a> <a href="#end">Контакты</a><a href="../login/index.html" class="log">Войти</a>
+            <a href="index.html" >Собрать ланч</a> <a href="order.html" class="active">Оформить заказ</a> <a href="orders.html">История заказов</a> <a href="../login/index.html" class="log">Войти</a>
         </nav>
     </header>
     <main>
@@ -90,9 +90,11 @@
                     <label for="choice_time" class="lab">К указанному времени</label>
                     </p>
                 </fieldset>
-                <label for="delivery_time" class="lab">Укажите время доставки:</label>
-                <input type="time" id="delivery_time" name="delivery_time" class="ord_inp" min="7:00" max="23:00" step="300" value="12:00" required>
-                <p class="attention"><i>Доступное время доставки с 7:00 до 23:00</i></p>
+                <div id="timeBlock" class="time_block">
+                    <label for="delivery_time" class="lab">Укажите время доставки:</label>
+                    <input type="time" id="delivery_time" name="delivery_time" class="ord_inp" min="07:00" max="23:00" step="300" value="12:00" required>
+                    <p class="attention"><i>Доступное время доставки с 7:00 до 23:00</i></p>
+                </div>
                 <div class="buttons">
                     <button type="reset" form="order_m">Сбросить</button>
                     <button type="submit" form="order_m">Отправить</button>
@@ -112,7 +114,11 @@
         <button class="append" type="button">Удалить</button>
     </div>
 </template>
-
+ <footer id="end">
+        <p id="call_us">Позвонить нам </p>
+        <a href="">+7-000-000-00-00</a>
+        <a href="../help_form/index.html" id="form">Есть вопросы? Пишите!</a>
+</footer>
 <script src="common.js"></script>
 <script src="order.js"></script>
 </body>

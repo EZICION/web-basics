@@ -85,26 +85,62 @@ async function loadDishes() {
 loadDishes();
 
 const form = document.querySelector('#order_m');
+const timeBlock = document.querySelector('#timeBlock');
+const timeInput = document.querySelector('#delivery_time');
+
+function updateTimeField() {
+    const byTime = document.querySelector('input[name="time_del"]:checked').value === 'choice_time';
+    timeBlock.style.display = byTime ? '' : 'none';
+    timeInput.disabled = !byTime;
+    timeInput.required = byTime;
+}
+
+document.querySelectorAll('input[name="time_del"]').forEach(function (radio) {
+    radio.addEventListener('change', updateTimeField);
+});
+
+form.addEventListener('reset', function () {
+    setTimeout(updateTimeField, 0);
+});
+
+updateTimeField();
 
 form.addEventListener('submit', async function (event) {
     event.preventDefault();
 
-    const message = getComboMessage(loadOrder());
+    const items = loadOrder();
+    const message = getComboMessage(items);
     if (message !== '') {
         showNotification(message);
         return;
     }
 
+    const formData = new FormData(form);
+
     try {
         const response = await fetch(SUBMIT_URL, {
             method: 'POST',
-            body: new FormData(form)
+            body: formData
         });
         if (!response.ok) {
             throw new Error('Ошибка сервера: ' + response.status);
         }
 
-        // успех: чистим заказ и страницу
+        const history = loadHistory();
+        history.push({
+            id: Date.now(),
+            created_at: new Date().toISOString(),
+            full_name: formData.get('name'),
+            email: formData.get('email'),
+            phone: formData.get('tel'),
+            delivery_address: formData.get('adres'),
+            delivery_type: formData.get('time_del') === 'fast' ? 'now' : 'by_time',
+            delivery_time: formData.get('delivery_time'),
+            comment: formData.get('otziv'),
+            items: items
+        });
+        saveHistory(history);
+
         localStorage.removeItem(STORAGE_KEY);
         form.reset();
         renderCards();

@@ -391,3 +391,138 @@ textarea {
 #emptyOrder a {
     color: tomato;
 }
+
+.orders_table {
+    width: calc(100% - 60px);
+    margin: 0 30px 60px 30px;
+    border-collapse: collapse;
+    font-family: 'Google Sans';
+}
+
+.orders_table th,
+.orders_table td {
+    padding: 15px 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.orders_table td:nth-child(3) {
+    text-align: left;
+}
+
+.icon_btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#emptyHistory {
+    margin-left: 30px;
+    margin-bottom: 30px;
+    font-family: 'Google Sans';
+    font-size: larger;
+}
+
+#emptyHistory a {
+    color: tomato;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.time_block {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal_overlay {
+    position: fixed;
+    inset: 0;                         /* на весь экран */
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;                     /* ниже уведомления (1000) */
+}
+
+.modal {
+    position: relative;
+    width: 90%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;                 /* длинное окно прокручивается */
+    box-sizing: border-box;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    font-family: 'Google Sans';
+}
+
+.modal h3 {
+    margin-bottom: 20px;
+}
+
+.modal_close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.modal_row {
+    margin-bottom: 8px;
+}
+
+.modal_label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.modal_label input[type="radio"] {
+    align-self: flex-start;
+}
+
+.modal_label input[type="text"],
+.modal_label input[type="email"],
+.modal_label input[type="tel"],
+.modal_label input[type="time"],
+.modal_label textarea {
+    padding: 6px;
+    border: 1px solid gray;
+    border-radius: 3px;
+    font-family: 'Google Sans';
+}
+
+.modal_footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal_btn {
+    padding: 10px 25px;
+    background: white;
+    border: 1px solid black;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.modal_btn:hover {
+    background: tomato;
+    color: white;
+    border-color: tomato;
+}

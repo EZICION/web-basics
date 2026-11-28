@@ -14,6 +14,20 @@ function saveOrder(order) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(order));
 }
 
+const HISTORY_KEY = 'orders_history';
+
+function loadHistory() {
+    try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveHistory(list) {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+}
+
 function getComboMessage(order) {
     const hasSoup = !!order.soup;
     const hasMain = !!order.main_food;
